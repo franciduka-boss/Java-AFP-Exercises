@@ -2,8 +2,8 @@ import java.util.ArrayList;
 
 public class Rental {
 
-    private ArrayList<Bike> available;
-    private ArrayList<Bike> rented;
+    private final ArrayList<Bike> available;
+    private final ArrayList<Bike> rented;
 
     public Rental() {
         available = new ArrayList<>();

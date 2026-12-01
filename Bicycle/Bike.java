@@ -1,7 +1,7 @@
 public class Bike implements Comparable<Bike>, Cloneable {
     private static int _id = -1;
 
-    private int id;
+    private final int id;
     private String brand;
     private String type;
     private int year;
@@ -75,20 +75,20 @@ public class Bike implements Comparable<Bike>, Cloneable {
 
     @Override
     public boolean equals(Object obj) {
-        if (obj instanceof Bike) {
-            Bike b = (Bike) obj;
+        if (obj instanceof Bike b) {
             return this.id == b.id;
         }
         return false;
     }
 
     @Override
-    public Bike clone() {
-        try {
-            return (Bike) super.clone();
-        } catch (CloneNotSupportedException e) {
-            return null;
-        }
+    public int hashCode() {
+        return Integer.hashCode(id);
+    }
+
+    @Override
+    public Bike clone() throws CloneNotSupportedException {
+        return (Bike) super.clone();
     }
 
     @Override
